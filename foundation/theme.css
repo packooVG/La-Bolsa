@@ -1,0 +1,23 @@
+/* Signature Foundation: shared presentation, no business logic. */
+:root{--bg:#090e12;--sur:#10191d;--card:#152024;--brd:#314044;--acc:#b6f600;--txt:#f4f6f3;--sub:#a9b8ba;--gld:#ffd166;--bl-on:#101900}
+body.light{--bg:#f0f3ef;--sur:#f8faf7;--card:#fff;--brd:#cbd6d0;--acc:#287700;--txt:#13211b;--sub:#4d6159;--bl-on:#fff}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.logo-t{font-family:system-ui,sans-serif;font-weight:950;letter-spacing:-.055em;font-style:italic;text-transform:uppercase}.logo-s{letter-spacing:.16em;font-size:9px}
+.hdr{border-bottom:1px solid var(--brd);background:var(--bg)}
+.hero{height:clamp(210px,35vw,330px);border-radius:16px;border-color:var(--brd)}
+.hero-ov{background:linear-gradient(90deg,#080e12df,transparent 95%),linear-gradient(0deg,#080e12bb,transparent 60%)}
+.hero-nm{font-weight:950;font-style:italic;text-transform:uppercase;letter-spacing:-.055em}
+.card,.match,.stat,.ev-card,.prox-card,.bolsa-big,.pay-big{border-radius:14px;box-shadow:none}
+.bolsa-big{background:linear-gradient(120deg,var(--card),var(--sur));border:1px solid var(--brd)}
+.bolsa-amt{font-weight:900;letter-spacing:-.06em}.prize-row{min-height:55px}
+.btn-main,.btn-send,.btn-a{background:var(--acc);color:var(--bl-on);font-style:normal;border-radius:10px}
+.ev-tab,.tnb,.nb,.dnb{font-weight:750}.ev-tab.on,.tnb.on,.nb.on{border-color:var(--acc);color:var(--acc)}
+.prox-hd{height:clamp(100px,15vw,165px)}.prox-nm{font-weight:850}.prox-card{border-color:var(--brd)}
+.match{border:1px solid var(--brd);background:var(--card);padding:14px;min-width:0}.match.sel{border-color:var(--acc)}
+.team-nm{font-size:14px;font-weight:800}.pbtn{min-height:46px;border-radius:9px}
+.card-lbl,.lbl,.sec-lbl{font-size:11px;letter-spacing:.1em;font-weight:800}
+.stat{border-top:1px solid var(--brd);border-left:3px solid var(--acc)}.stat-v{font-weight:900}
+@media(min-width:768px){#matchups-desktop-grid{display:block}.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);gap:16px;align-items:center}.match .m-teams{margin-bottom:0}.match .badge-est{grid-column:1/-1}.match .pick-btns{min-width:0}}
+@media(max-width:380px){.team-nm{font-size:12px}.hero-nm{font-size:24px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pbtn,.btn-main,.ev-tab,.prox-card{transition:transform .16s ease,border-color .16s ease}.pbtn:active,.btn-main:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
