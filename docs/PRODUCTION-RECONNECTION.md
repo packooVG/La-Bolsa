@@ -1,0 +1,11 @@
+# LB-GIT-003 / LB-SYNC-001 — Reconnection, stage 1
+Original main branches are preserved. The two preview clients are supplemental, not replacements for the current index.html. They use the shared lb_sync_events contract, and no payment capability. Use an independent Supabase test project; do not apply the migration to production.
+## Setup
+1. Run supabase/001_lb_sync.sql once in the SQL editor of a new test project. Create a test user in Auth and bootstrap the staff role as described in the SQL. Do not paste a service-role or secret key anywhere in the web client.
+2. Open the Admin and Jugador preview/index.html from their dev/lb-production-reconnection branches over HTTPS or localhost. Enter the same project URL and publishable key in both. Admin signs in using the test user's email/password; the token stays in memory. The player uses only the public key. Refresh is explicit and automatic every 15 seconds in Player; not Realtime.
+3. Create a draft in Admin, publish, check Player, hide, unhide, close, archive. Draft and hidden events must not be visible to Player. A conflicting version must be rejected. Test with a normal Auth user and analyst as well. The database never accepts unauthenticated writes.
+4. No money, submissions, personal data export, legacy database imports or live sports data are included in this synchronization slice. Tournament entries are only event display metadata, not a podium engine.
+## V0.11 migration boundary
+V0.11 uses Node 22 + SQLite and cannot run directly on GitHub Pages. Preserve src/universal.cjs, pro.cjs, event-store.cjs, persistence.cjs, enterprise.cjs, public components/style and tests in the local reference; port domain rules and test fixtures before merging. SQLite credential hashes and operational databases must not be copied to public GitHub or imported into Supabase Auth. Catalog/media assets require individual rights review. Admin original PIN and client-side authority must not be reused for the shared backend.
+## Release gate
+No main merge, no real-money activation, no legacy table writes, no production credentials. Verify the migration in a separate project, RLS and real browser tests with two independent clients; then port V0.11 submission/scoring/identity contracts and merge only after explicit approval. GitHub Pages branch deployment not configured by this change.
