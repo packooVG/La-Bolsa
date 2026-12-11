@@ -1,0 +1,16 @@
+# Project Signature — LB-RESEARCH-001 / LB-BRAND-001 / LB-ART-003
+## Decision and scope
+Three high-fidelity interactive concepts, two application roles each, no production replacement. Product, creative, UX research, engineering, sports, growth, compliance and QA are virtual work disciplines. All sample events, stats and selections are fictional. No live data, accounts, payment, network, persistence or real Supabase. No official crests/photos. Original geometry and wordmark exploration; trademark clearance pending.
+## Evidence from originals
+Admin main blob abd22cc8f272011c302a210fcce3622103b61a80; Player main blob 9ed90087c7ad7625cc70ea0fe4f606f937408eb6. Black Label branch: Admin 412 style attributes, 234 Extended_Pictographic matches, 44 innerHTML assignments; Player 52, 96, 18 respectively (source counts, not distinct visible items). Navigation original Admin home/pago/editor/compartir/historial/contabilidad/analytics/config; Player bolsa/picks/tabla/pagar. These originals are unchanged by Signature.
+## Research
+Apple Sports: https://www.apple.com/newsroom/2024/02/introducing-apple-sports-a-new-app-for-sports-fans/ — concise hierarchy, details secondary. OneFootball https://play.google.com/store/apps/details?id=de.motain.iliga — competitions and match context. Linear https://linear.app/now/how-we-redesigned-the-linear-ui — consistent surfaces, reduced noise and density. W3C https://www.w3.org/TR/WCAG22/ — target WCAG 2.2 AA, not certified. These are design references, not user research or direct competitive tests.
+## Three directions
+01 Obsidian: strong dark editorial composition, acid green exploration, geometric sports field, modular grid; retain legacy green #00E676 as brand accent in production if chosen.
+02 Editorial: paper background, serif headline, ruled lists, calm information hierarchy; strongest for dense admin operations.
+03 Arena: midnight blue, cyan, broadcast layout and score rows; use for match detail rather than all screens if selected.
+Typography: system UI for body, editorial Georgia for concept 02; no third-party fonts. Neutral text labels and simple SVG marks, not official team badges. Responsive mobile-first, keyboard focus, reduced motion. No urgency, fabricated social proof, inducements or dark patterns.
+## Integration gate
+Map each original function and V0.11 behavior to acceptance tests before replacing any screen: event creation/visibility, multisport formats, picks, exact scores, star match, tie breaks, results/ranking, accounts/roles, audit, brand, backup and rights. Real cross-client synchronization and RLS require independent Supabase staging. Preserve legacy payment code untouched and do not activate payment. Design lab only implements browsing, selecting mock picks, saving in memory, creating mock drafts and publish/hide within one page. Production UI and all main branches untouched.
+## Evaluation
+Use moderated tasks with real users: locate an event, understand rules, make and review a practice selection, create a draft, publish/hide, verify player visibility. Record task success, time, errors and qualitative feedback. Proposed weighting: identity 20, UX 20, functionality 20, responsive/accessibility 15, performance 10, security 10, consistency 5. No invented user research or score. Failures in security or functionality block release.
