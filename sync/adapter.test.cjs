@@ -1,0 +1,13 @@
+const test=require('node:test'),assert=require('node:assert/strict'),adapter=require('./adapter.cjs');
+const id='12345678-1234-1234-1234-123456789abc';
+function fixture(){const calls=[];let role='owner',empty=false,status=200;const mock=async(url,opt)=>{calls.push({url,opt});return {ok:status===200,status,json:async()=>url.includes('/token?')?{access_token:'synthetic-test-token'}:url.includes('/rpc/')?role:empty?[]:[{id,version:1}]}};return {api:adapter('https://test.supabase.co','sb_publishable_test',mock),calls,mock,role:v=>role=v,empty:v=>empty=v,status:v=>status=v};}
+test('rejects external host, HTTP, paths and embedded credentials',()=>{for(const u of ['https://evil.example','http://test.supabase.co','https://test.supabase.co/path','https://x@test.supabase.co'])assert.throws(()=>adapter(u,'sb_publishable_test'));});
+test('rejects secret and non-anon JWT',()=>{assert.throws(()=>adapter('https://test.supabase.co','sb_secret_test'));const k='a.'+Buffer.from(JSON.stringify({role:'service_role'})).toString('base64url')+'.b';assert.throws(()=>adapter('https://test.supabase.co',k));});
+test('public query excludes drafts and hidden and has no user bearer',async()=>{const f=fixture();await f.api.list();assert.match(f.calls[0].url,/status=in\.\(published,closed\)&hidden=eq\.false/);assert.equal(f.calls[0].opt.headers.Authorization,undefined);});
+test('writes require session',async()=>{const f=fixture();await assert.rejects(f.api.create({name:'test'}));assert.equal(f.calls.length,0)});
+test('staff login and authenticated requests',async()=>{const f=fixture();assert.equal(await f.api.login('test@example.invalid','synthetic'),'owner');await f.api.list(true);assert.equal(f.calls.at(-1).opt.headers.Authorization,'Bearer synthetic-test-token');});
+test('versioned update',async()=>{const f=fixture();await f.api.login('test@example.invalid','synthetic');await f.api.update({id,version:4},{hidden:true});assert.match(f.calls.at(-1).url,/version=eq\.4/);assert.equal(f.calls.at(-1).opt.method,'PATCH');});
+test('rejects stale update',async()=>{const f=fixture();await f.api.login('test@example.invalid','synthetic');f.empty(true);await assert.rejects(f.api.update({id,version:4},{hidden:true}),/Versión obsoleta/);});
+test('logout clears local bearer',async()=>{const f=fixture();await f.api.login('test@example.invalid','synthetic');f.api.logout();await assert.rejects(f.api.list(true));});
+test('ordinary user rejected and bearer cleared',async()=>{const f=fixture();f.role('player');await assert.rejects(f.api.login('test@example.invalid','synthetic'));await assert.rejects(f.api.list(true));});
+test('failed HTTP responses are errors',async()=>{const f=fixture();f.status(403);await assert.rejects(f.api.list(),/403/);});
