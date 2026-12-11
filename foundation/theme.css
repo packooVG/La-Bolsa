@@ -17,7 +17,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-nume
 .team-nm{font-size:14px;font-weight:800}.pbtn{min-height:46px;border-radius:9px}
 .card-lbl,.lbl,.sec-lbl{font-size:11px;letter-spacing:.1em;font-weight:800}
 .stat{border-top:1px solid var(--brd);border-left:3px solid var(--acc)}.stat-v{font-weight:900}
-@media(min-width:768px){#matchups-desktop-grid{display:block}.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);gap:16px;align-items:center}.match .m-teams{margin-bottom:0}.match .badge-est{grid-column:1/-1}.match .pick-btns{min-width:0}}
+@media(min-width:768px){#matchups-desktop-grid{display:block}.match{display:block}.match .pick-btns{min-width:0}}
 @media(max-width:380px){.team-nm{font-size:12px}.hero-nm{font-size:24px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.pbtn,.btn-main,.ev-tab,.prox-card{transition:transform .16s ease,border-color .16s ease}.pbtn:active,.btn-main:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
