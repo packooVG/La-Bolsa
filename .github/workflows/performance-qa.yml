@@ -42,3 +42,4 @@ jobs:
           python3 supabase/qa/concurrency.py
 
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/performance_alias.sql
+          python3 supabase/qa/lock_race.py
