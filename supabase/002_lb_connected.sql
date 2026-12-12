@@ -31,7 +31,7 @@ begin
  else
   if t is null or t not between 0 and 10000 then return false; end if;
  end if;
- if (select count(*) from jsonb_object_keys(p)) <> jsonb_array_length(items)*case when fmt='ufc' then 2 else 1 end then return false; end if;
+ if (select count(*) from jsonb_object_keys(p)) <> jsonb_array_length(items)*(case when fmt='ufc' then 2 else 1 end) then return false; end if;
  for i in 1..jsonb_array_length(items) loop
   k:='m'||i;
   if jsonb_typeof(p->k) is distinct from 'string' then return false; end if;
