@@ -1,0 +1,9 @@
+const test=require('node:test');const assert=require('node:assert/strict');require('../connected/retry.js');
+const project='qa-isolated',event='10000000-0000-4000-8000-000000000001',other='10000000-0000-4000-8000-000000000002';
+const storage=()=>{const m=new Map();return {get length(){return m.size},key:i=>[...m.keys()][i],getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+const create=(s,now)=>LBRetry.create(s,now);
+test('reload retains pending UUID and stores only metadata',()=>{const s=storage(),a=create(s,()=>1000),id=a.get(project,event);assert.equal(create(s,()=>1001).get(project,event),id);assert.deepEqual(Object.keys(JSON.parse(s.getItem(s.key(0)))).sort(),['expires','rid']);});
+test('confirmed receipt removes only matching pending ID',()=>{const s=storage(),a=create(s,()=>1000),id=a.get(project,event);a.confirm(project,event,crypto.randomUUID());assert.equal(a.get(project,event),id);a.confirm(project,event,id);assert.equal(s.length,0);assert.notEqual(a.get(project,event),id)});
+test('project and event namespaces isolated',()=>{const a=create(storage(),()=>1000);assert.equal(new Set([a.get(project,event),a.get(project,other),a.get('other-project',event)]).size,3)});
+test('expiration and malformed records discarded',()=>{let now=1000;const s=storage(),a=create(s,()=>now),id=a.get(project,event);now+=7*86400000+1;a.prune();assert.equal(s.length,0);assert.notEqual(a.get(project,event),id);s.setItem(s.key(0),'malformed');assert.match(create(s,()=>now).get(project,event),/^[0-9a-f-]{36}$/)});
+test('storage blocked: in-memory retry still works',()=>{const s={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')},removeItem(){throw Error('blocked')}};const a=create(s,()=>1000),id=a.get(project,event);assert.equal(a.get(project,event),id);a.confirm(project,event,id);assert.notEqual(a.get(project,event),id)});
