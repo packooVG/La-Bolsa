@@ -5,6 +5,7 @@ function connect(base,key,send=fetch){
  if(u.protocol!=="https:"||!(/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname))||u.pathname!=="/"||u.search||u.hash||u.username||u.password||u.port)throw Error("URL HTTPS de Supabase inválida");
  if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){let role;try{role=JSON.parse(atob(key.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).role}catch{}if(role!=="anon")throw Error("Utiliza exclusivamente una clave pública");}
  let token=null, refreshToken=null, expires=0, verified=false;
+ let stopRealtime=null;
  const clear=()=>{token=null;refreshToken=null;expires=0};
  const accept=r=>{if(!r?.access_token||!r?.refresh_token)throw Error('Sesión inválida');token=r.access_token;refreshToken=r.refresh_token;expires=Date.now()+Number(r.expires_in||3600)*1000};
  const fields="id,name,format,close_at,items,status,hidden,version,updated_at";
@@ -21,6 +22,8 @@ function connect(base,key,send=fetch){
  const id=x=>{if(typeof x!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x))throw Error("ID inválido");return x};
  const version=x=>{if(!Number.isSafeInteger(x)||x<1)throw Error("Versión inválida");return x};
  return Object.freeze({
+ watch(onChange,onState){if(!verified)throw Error("Staging no verificado");stopRealtime?.();stopRealtime=LBRealtime.start(u.origin,key,onChange,onState);return stopRealtime},
+ stopWatch(){stopRealtime?.();stopRealtime=null},
  async verify(){verified=false;verified=await rpc("lb_stage_check",{ref:u.hostname.split(".")[0]},false)===true;if(!verified)throw Error("Proyecto staging no autorizado");return true},
  async login(email,password){if(!verified)throw Error("Staging no verificado");clear();try{accept(await request("/auth/v1/token?grant_type=password","POST",{email,password}));return await rpc("lb_sync_role",{})||"player"}catch(e){clear();throw e}},
  async logout(){try{if(token)await request('/auth/v1/logout?scope=local','POST',undefined,true)}finally{clear()}}, signedIn(){return !!token}, role(){return rpc("lb_sync_role",{})},
