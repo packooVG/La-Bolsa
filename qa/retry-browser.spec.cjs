@@ -38,3 +38,23 @@ test('lost receipt, reload, account switch and recovery',async({page,context})=>
  await page.reload();await login('b@example.test',true);await submit();await expect(page.getByText('Participación registrada')).toBeVisible();expect(attempts[1].rid).not.toBe(attempts[0].rid);
  await page.locator('#logout').click();await login('a@example.test');await submit();await expect(page.getByText('Participación registrada')).toBeVisible();expect(attempts[2].rid).toBe(attempts[0].rid);expect(entries.size).toBe(2);await expect.poll(()=>page.evaluate(()=>localStorage.length)).toBe(0);
 });
+
+test('two real tabs allocate same pending UUID and cannot resurrect confirmed ID',async({context})=>{
+ await context.route('https://lb.test/**',r=>r.fulfill({contentType:'text/html',body:html}));
+ const a=await context.newPage(),b=await context.newPage();
+ await Promise.all([a.goto('https://lb.test/#player'),b.goto('https://lb.test/#player')]);
+ const init=async page=>page.evaluate(()=>{window.testLedger=LBRetry.create(localStorage);return !!navigator.locks});
+ expect(await init(a)).toBe(true);expect(await init(b)).toBe(true);
+ const args=['qa-isolated','a'.repeat(64),eid];
+ for(let i=0;i<20;i++){
+  const [x,y]=await Promise.all([a.evaluate(v=>testLedger.acquire(...v),args),b.evaluate(v=>testLedger.acquire(...v),args)]);
+  expect(x).toBe(y);
+  await a.evaluate(v=>testLedger.acknowledge(...v),[...args,x]);
+  expect(await b.evaluate(()=>localStorage.length)).toBe(0);
+  const fresh=await b.evaluate(v=>testLedger.acquire(...v),args);expect(fresh).not.toBe(x);
+  await a.evaluate(v=>testLedger.acknowledge(...v),[...args,x]);
+  expect(await b.evaluate(v=>testLedger.acquire(...v),args)).toBe(fresh);
+  await b.evaluate(v=>testLedger.acknowledge(...v),[...args,fresh]);
+ }
+ await a.close();await b.close();
+});
