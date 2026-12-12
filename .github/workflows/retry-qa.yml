@@ -1,0 +1,16 @@
+name: Retry Ledger QA
+on:
+  push:
+    branches: [dev/lb-connected-hardening]
+    paths: ['connected/retry.js','qa/retry.test.cjs','.github/workflows/retry-qa.yml']
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test qa/retry.test.cjs
