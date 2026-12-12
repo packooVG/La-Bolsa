@@ -24,3 +24,7 @@
 @keyframes lb-checked{from{transform:scale(.96)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:no-preference){.pbtn,.btn-main,.btn-send,.ev-tab,.nb,.lb-lab button{transition:background-color .16s,border-color .16s,color .16s,transform .16s}.pbtn:active,.btn-main:active,.btn-send:active,.lb-lab button:active{transform:scale(.98)}.lb-lab .hero{animation:lb-reveal .25s ease-out}@keyframes lb-reveal{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Hero photograph has a vector fallback; keep the title clear. */
+.hero .lb-visual-banner{object-position:68% center}
+.lb-lab .hero>.lb-visual-banner{object-position:68% center}
