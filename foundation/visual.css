@@ -1,0 +1,26 @@
+/* Signature Visual Experience — ornamental assets only */
+.lb-visual-banner{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;border:0}
+.hero,.prox-hd,.ev-hd,.upcoming,.lb-event-banner{position:relative;overflow:hidden;isolation:isolate}
+.hero .lb-visual-banner,.prox-hd .lb-visual-banner,.ev-hd .lb-visual-banner{z-index:0}
+.hero[data-lb-art]>svg,.prox-hd[data-lb-art]>svg{visibility:hidden}
+.hero-ov,.prox-ov{z-index:1}.hero-info,.prox-inf{z-index:2}
+.hero[data-lb-art] .hero-info .hero-ic{display:none}
+.hero[data-lb-art] .hero-info{gap:8px}.hero[data-lb-art] .hero-nm{color:#f6f8f5}
+.ev-hd[data-lb-art] .lb-visual-banner{opacity:.46;z-index:-1}
+.hdr .logo>svg{background:url("velocity.svg") center/contain no-repeat}
+.hdr .logo>svg>*{opacity:0}
+.lb-lab .hero>.lb-visual-banner{z-index:-1;object-fit:cover;object-position:65% center}
+.lb-lab .upcoming>.lb-visual-banner{position:absolute;z-index:-1;opacity:.42}
+.lb-lab .upcoming{min-height:128px}
+.lb-lab .hero h1{font-size:clamp(34px,7vw,78px);max-width:12ch;text-wrap:balance}
+.lb-lab .catalog button{position:relative;overflow:hidden;isolation:isolate}
+.lb-lab .catalog .lb-visual-banner{z-index:-1;opacity:.33}
+.lb-lab .catalog .monogram{border:0;color:#f4f6f3}
+.lb-lab .catalog button[aria-pressed=true] .monogram{color:#b6f600}
+.lb-event-banner{height:132px;border-radius:12px;border:1px solid #314044;margin:0 0 16px}
+.lb-event-banner .lb-visual-banner{z-index:-1}
+.lb-event-banner strong{display:block;padding:24px;color:#f4f6f3;font-size:24px;font-style:italic;max-width:60%;text-wrap:balance}
+.lb-lab .match .options button[aria-pressed=true],.pbtn.on{animation:lb-checked .18s ease-out}
+@keyframes lb-checked{from{transform:scale(.96)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.pbtn,.btn-main,.btn-send,.ev-tab,.nb,.lb-lab button{transition:background-color .16s,border-color .16s,color .16s,transform .16s}.pbtn:active,.btn-main:active,.btn-send:active,.lb-lab button:active{transform:scale(.98)}.lb-lab .hero{animation:lb-reveal .25s ease-out}@keyframes lb-reveal{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
