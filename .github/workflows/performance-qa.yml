@@ -2,7 +2,7 @@ name: LB Performance Comparison
 on:
   push:
     branches: [dev/lb-connected-hardening]
-    paths: ['supabase/005_lb_performance.sql','supabase/006_lb_shared_event_lock.sql','supabase/qa/lock_race.py','supabase/qa/performance.py','supabase/qa/performance_alias.sql','.github/workflows/performance-qa.yml']
+    paths: ['supabase/007_lb_hybrid_transaction.sql','supabase/qa/hybrid_benchmark.py','supabase/005_lb_performance.sql','supabase/006_lb_shared_event_lock.sql','supabase/qa/lock_race.py','supabase/qa/performance.py','supabase/qa/performance_alias.sql','.github/workflows/performance-qa.yml']
 permissions:
   contents: read
 jobs:
@@ -32,11 +32,13 @@ jobs:
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -c 'create publication supabase_realtime'
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/004_lb_realtime.sql
       - run: python3 -m pip install asyncpg==0.30.0
-      - run: BENCH_PHASE=baseline python3 supabase/qa/performance.py
+      - run: BENCH_PHASE=baseline python3 supabase/qa/hybrid_benchmark.py
       - run: psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/005_lb_performance.sql
-      - run: BENCH_PHASE=optimized python3 supabase/qa/performance.py
+      - run: BENCH_PHASE=optimized python3 supabase/qa/hybrid_benchmark.py
       - run: psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/006_lb_shared_event_lock.sql
-      - run: BENCH_PHASE=shared python3 supabase/qa/performance.py
+      - run: BENCH_PHASE=shared python3 supabase/qa/hybrid_benchmark.py
+      - run: psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/007_lb_hybrid_transaction.sql
+      - run: BENCH_PHASE=hybrid python3 supabase/qa/hybrid_benchmark.py
       - run: |
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/hardening.sql
           python3 supabase/qa/concurrency.py
