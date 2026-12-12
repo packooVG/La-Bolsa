@@ -1,7 +1,7 @@
 name: Connected staging SQL
 on:
   push:
-    branches: [dev/lb-production-reconnection]
+    branches: [dev/lb-production-reconnection, dev/lb-connected-hardening]
     paths:
       - 'supabase/**'
       - '.github/workflows/connected-staging.yml'
@@ -34,3 +34,8 @@ jobs:
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/001_lb_sync.sql
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/002_lb_connected.sql
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/connected.sql
+      - name: Hardening migration and assertions
+        if: github.ref_name == 'dev/lb-connected-hardening'
+        run: |
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/003_lb_connected_hardening.sql
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/hardening.sql
