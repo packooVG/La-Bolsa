@@ -15,6 +15,7 @@ for(const viewport of [{width:320,height:568},{width:360,height:800},{width:390,
    calls.push(p);
    if(p.endsWith('lb_stage_check'))return reply(true);
    if(p.endsWith('/token'))return reply({access_token:b.email?.startsWith('admin')?'owner-token':'player-token',refresh_token:'test-refresh',expires_in:3600});
+   if(p.endsWith('/auth/v1/user'))return reply({id:role==='owner'?'00000000-0000-4000-8000-000000000001':'00000000-0000-4000-8000-000000000002'});
    if(p.endsWith('lb_sync_role'))return reply(role);
    if(p.endsWith('/logout'))return reply({});
    if(p.endsWith('lb_connected_mine'))return reply(entries.filter(x=>x.role===role));
@@ -62,6 +63,7 @@ test('session expiry, refresh rejection and network recovery in Chromium',async(
    if(u.searchParams.get('grant_type')==='refresh_token'){calls++;if(rejectRefresh)return reply({},401);return reply({access_token:'renewed',refresh_token:'rotated',expires_in:3600})}
    return reply({access_token:'initial',refresh_token:'initial-refresh',expires_in:1});
   }
+  if(p.endsWith('/auth/v1/user'))return reply({id:'00000000-0000-4000-8000-000000000001'});
   if(p.endsWith('lb_sync_role'))return reply('owner');
   if(p.endsWith('lb_sync_events'))return reply([]);
   return reply({},404);
