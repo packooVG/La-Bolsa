@@ -45,3 +45,41 @@ test('independent Admin and Player browser workflows',async({browser})=>{
  await p.locator('#refresh').click();await p.getByRole('button',{name:'Clasificación'}).click();await expect(p.locator('#detail')).toContainText('Fan 001');
  await p.locator('#logout').click();await expect(p.locator('#auth')).toBeVisible();await expect(p.locator('#history')).toBeHidden();await expect(p.locator('#detail')).toBeHidden();expect(calls).toContain('/auth/v1/logout');expect(errors).toEqual([]);
 });
+
+test('session expiry, refresh rejection and network recovery in Chromium',async({page})=>{
+ let calls=0, rejectRefresh=false, offline=false;
+ await page.route('https://lb.test/**',r=>r.fulfill({contentType:'text/html',body:html}));
+ await page.route('https://qa-isolated.supabase.co/**',async r=>{
+  const q=r.request(),u=new URL(q.url()),p=u.pathname;
+  const reply=(body,status=200)=>r.fulfill({status,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,OPTIONS'},body:JSON.stringify(body)});
+  if(q.method()==='OPTIONS')return reply({});
+  if(offline)return r.abort('internetdisconnected');
+  if(p.endsWith('lb_stage_check'))return reply(true);
+  if(p.endsWith('/token')){
+   if(u.searchParams.get('grant_type')==='refresh_token'){calls++;if(rejectRefresh)return reply({},401);return reply({access_token:'renewed',refresh_token:'rotated',expires_in:3600})}
+   return reply({access_token:'initial',refresh_token:'initial-refresh',expires_in:1});
+  }
+  if(p.endsWith('lb_sync_role'))return reply('owner');
+  if(p.endsWith('lb_sync_events'))return reply([]);
+  return reply({},404);
+ });
+ await page.goto('https://lb.test/#admin');
+ await page.locator('#url').fill('https://qa-isolated.supabase.co');
+ await page.locator('#key').fill('sb_publishable_test');
+ await page.getByRole('button',{name:'Conectar catálogo'}).click();
+ await expect(page.locator('#auth')).toBeVisible();
+ await page.locator('#email').fill('admin@example.test');await page.locator('#pass').fill('fake-password');
+ await page.getByRole('button',{name:'Iniciar sesión'}).click();
+ await expect(page.locator('#status')).toContainText('Sesión de prueba iniciada');
+ expect(calls).toBe(1);
+ offline=true;await page.locator('#refresh').click();
+ await expect(page.locator('#status')).not.toContainText('Sesión de prueba iniciada');
+ await expect(page.locator('#logout')).toBeVisible();
+ offline=false;await page.locator('#refresh').click();
+ await expect(page.locator('#status')).toContainText('Catálogo actualizado');
+ await page.clock.install();await page.clock.fastForward(3601000);
+ rejectRefresh=true;await page.locator('#refresh').click();
+ await expect(page.locator('#auth')).toBeVisible();
+ await expect(page.locator('#editor')).toBeHidden();
+ await expect(page.locator('#history')).toBeHidden();
+});
