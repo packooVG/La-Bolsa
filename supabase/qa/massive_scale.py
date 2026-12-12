@@ -8,7 +8,8 @@ def host():
 async def main():
  pool=await asyncpg.create_pool(host='localhost',user='postgres',password=os.environ['PGPASSWORD'],database='lb_test',min_size=40,max_size=40)
  admin=await asyncpg.connect(host='localhost',user='postgres',password=os.environ['PGPASSWORD'],database='lb_test')
- owner=uuid.UUID('00000000-0000-4000-8000-000000000001')
+ owner=uuid.uuid4()
+ await admin.execute('insert into auth.users(id) values($1)',owner)
  async def req(e,u,r,p='{"m1":"L"}'):
   start=time.perf_counter()
   try:
