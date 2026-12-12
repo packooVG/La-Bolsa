@@ -1,0 +1,36 @@
+name: Connected staging SQL
+on:
+  push:
+    branches: [dev/lb-production-reconnection]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/connected-staging.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable_ci_only
+          POSTGRES_DB: lb_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: disposable_ci_only
+    steps:
+      - uses: actions/checkout@v4
+      - name: SQL migration and permissions in disposable PostgreSQL
+        run: |
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/bootstrap.sql
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/001_lb_sync.sql
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/002_lb_connected.sql
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/connected.sql
