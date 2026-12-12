@@ -40,7 +40,7 @@ const $=id=>document.getElementById(id);const S={api:null,role:null,mode:locatio
 const node=(t,s,c)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e};
 const add=(e,...children)=>{e.append(...children);return e};
 const say=s=>{$("status").textContent=s};const button=(t,fn,c="")=>{const b=node("button",t,c);b.type="button";b.onclick=()=>run(fn);return b};
-async function run(fn){if(S.busy)return;S.busy=true;try{await fn()}catch(e){say(e.message||"Error de conexión");if(S.api&&!S.api.signedIn()&&S.role){S.role=null;identity();$("editor").hidden=true;$("detail").hidden=true}}finally{S.busy=false}}
+async function run(fn){if(S.busy)return;S.busy=true;try{await fn()}catch(e){say(e.message||"Error de conexión");if(S.api&&!S.api.signedIn()&&S.role){S.role=null;S.drafts.clear();S.rows=[];identity();$("editor").hidden=true;$("detail").replaceChildren();$("detail").hidden=true;$("history").replaceChildren();$("history").hidden=true;$("events").replaceChildren();}}finally{S.busy=false}}
 function staff(){return ["owner","operator","analyst"].includes(S.role)}function write(){return ["owner","operator"].includes(S.role)}
 function identity(){const yes=!!S.api?.signedIn();$("auth").hidden=yes;$("logout").hidden=!yes;$("role").textContent=yes?"Rol: "+S.role+" · sesión temporal":"Sin sesión; catálogo público de pruebas.";}
 function mode(){ $("mode").textContent=S.mode==="admin"?"Cambiar a Jugador":"Cambiar a Admin";$("heading").textContent=S.mode==="admin"?"Admin Studio · jornadas":"Quinielas disponibles";$("editor").hidden=!(S.mode==="admin"&&write());$("detail").hidden=true;$("history").hidden=true;}
