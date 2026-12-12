@@ -1,0 +1,44 @@
+/* LB-UI-007: additive presentation. No transaction or scoring code. */
+.lb-elite-rail{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 8px}
+.lb-elite-rail h2{font-size:15px;font-weight:850;letter-spacing:-.02em;margin:0}
+.lb-elite-controls{display:flex;align-items:center;gap:6px}
+.lb-elite-controls button,.lb-elite-filter button{border:1px solid var(--brd,#314044);background:var(--card,#152024);color:var(--txt,#f4f6f3);border-radius:7px;min-width:44px;min-height:44px;font:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.lb-elite-controls button:disabled{opacity:.35;cursor:default}
+.lb-elite-controls svg,.lb-elite-icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lb-elite-controls span{font-size:11px;white-space:nowrap;color:var(--sub,#a9b8ba)}
+.lb-elite-feature-rail{padding:0 clamp(12px,3vw,36px);max-width:1200px;margin:14px auto 4px}
+.lb-lab .lb-elite-feature-rail{padding:0}
+.lb-elite-photo{display:block;position:absolute;top:0;right:0;height:100%;aspect-ratio:3/2;max-width:none;background-repeat:no-repeat;background-size:200% 300%;pointer-events:none;z-index:0}
+.lb-elite-photo-full{width:100%;object-fit:cover;object-position:72% top;height:100%;aspect-ratio:auto}
+.hero[data-lb-elite-photo] .lb-visual-banner,.prox-hd[data-lb-elite-photo] .lb-visual-banner{opacity:0}
+.hero[data-lb-elite-photo] .hero-ov,.lb-lab .hero[data-lb-elite-photo]:after{background:linear-gradient(90deg,#080e12f5 0%,#080e12cd 34%,#080e1233 70%,transparent 100%)}
+.lb-lab .hero .lb-elite-photo{z-index:-1}
+.lb-lab .upcoming[data-lb-elite-photo] .lb-elite-photo,.ev-hd[data-lb-elite-photo] .lb-elite-photo{opacity:.43;z-index:-1}
+.prox-hd[data-lb-elite-photo] .lb-elite-photo{width:100%;aspect-ratio:auto}
+.lb-lab .catalog{scroll-snap-type:x proximity;gap:12px}
+.lb-lab .catalog button{scroll-snap-align:start;min-width:135px;max-width:160px;min-height:112px;justify-content:flex-end;align-items:flex-start;text-align:left}
+.lb-lab .catalog button .lb-elite-photo{z-index:-1;opacity:.34}
+.lb-lab .catalog button .lb-visual-banner{opacity:.22}
+.lb-lab .catalog button .lb-elite-icon{width:28px;height:28px;color:#b6f600}
+.lb-lab .catalog button .monogram{font-size:13px;height:auto;width:auto}
+.lb-elite-match-number{display:inline-flex;align-items:center;gap:6px}
+.lb-elite-match-number .lb-elite-icon{width:16px;height:16px}
+.lb-lab .match,.match{border-radius:10px}
+.lb-lab .match strong{font-size:15px;line-height:1.5}
+.lb-lab .match .options button,.pbtn{min-height:46px}
+.lb-elite-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.lb-elite-metric{padding:16px 12px;border:1px solid var(--brd,#314044);background:var(--card,#152024);border-top:3px solid var(--acc,#b6f600);border-radius:9px}
+.lb-elite-metric strong{font-size:clamp(22px,4vw,36px);display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.lb-elite-metric span{display:block;font-size:12px;color:var(--sub,#a9b8ba)}
+.lb-elite-filter{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.lb-elite-filter button{padding:8px 12px;font-size:13px}
+.lb-elite-filter button[aria-pressed=true]{border-color:var(--acc,#b6f600);color:var(--acc,#b6f600)}
+.lb-elite-admin-row{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;border-radius:8px;margin-bottom:7px}
+.lb-elite-admin-row>div{min-width:0;overflow-wrap:anywhere}
+.lb-elite-admin-row .lb-elite-icon{color:var(--acc,#b6f600);width:24px;height:24px}
+.lb-elite-admin-row small{display:block;color:var(--sub,#a9b8ba)}
+.lb-elite-admin-row[hidden]{display:none!important}
+.lb-elite-controls button:focus-visible,.lb-elite-filter button:focus-visible{outline:3px solid #78cfff;outline-offset:2px}
+@media(max-width:560px){.lb-elite-rail h2{font-size:13px}.lb-elite-metric{padding:12px 8px}.lb-elite-metric span{font-size:10px}.lb-elite-admin-row{gap:8px}.lb-elite-admin-row .button{font-size:12px;padding:8px}.lb-lab .hero h1{font-size:clamp(32px,9vw,48px)}}
+@media(prefers-reduced-motion:no-preference){.lb-elite-controls button,.lb-elite-filter button{transition:background-color .15s,border-color .15s,transform .15s}.lb-elite-controls button:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.lb-elite-controls button,.lb-elite-filter button{transition:none!important}}
