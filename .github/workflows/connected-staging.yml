@@ -40,3 +40,6 @@ jobs:
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/003_lb_connected_hardening.sql
           psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/hardening.sql
           python3 supabase/qa/concurrency.py
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -c "create publication supabase_realtime"
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/004_lb_realtime.sql
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/realtime.sql
