@@ -1,0 +1,35 @@
+name: LB Stress QA
+on:
+  push:
+    branches: [dev/lb-connected-hardening]
+    paths: ['supabase/qa/stress.py','.github/workflows/stress-qa.yml']
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable_ci_only
+          POSTGRES_DB: lb_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: disposable_ci_only
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/qa/bootstrap.sql
+          for f in supabase/00[1-3]_*.sql; do psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f "$f"; done
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -c 'create publication supabase_realtime'
+          psql -h localhost -U postgres -d lb_test -v ON_ERROR_STOP=1 -f supabase/004_lb_realtime.sql
+      - run: python3 -m pip install asyncpg==0.30.0
+      - run: python3 supabase/qa/stress.py
