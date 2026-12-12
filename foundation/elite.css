@@ -42,3 +42,20 @@
 @media(max-width:560px){.lb-elite-rail h2{font-size:13px}.lb-elite-metric{padding:12px 8px}.lb-elite-metric span{font-size:10px}.lb-elite-admin-row{gap:8px}.lb-elite-admin-row .button{font-size:12px;padding:8px}.lb-lab .hero h1{font-size:clamp(32px,9vw,48px)}}
 @media(prefers-reduced-motion:no-preference){.lb-elite-controls button,.lb-elite-filter button{transition:background-color .15s,border-color .15s,transform .15s}.lb-elite-controls button:active{transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){.lb-elite-controls button,.lb-elite-filter button{transition:none!important}}
+
+/* Editorial hierarchy for existing Admin Studio, preserving original controls. */
+.ev-card[data-evid] .ev-hd{min-height:106px;padding:14px 18px;align-items:flex-end;background-color:#172023!important}
+.ev-card[data-evid] .ev-nm{position:relative;font-size:18px;line-height:1.15;font-weight:850;color:#f4f6f3;text-shadow:0 1px 4px #000}
+.ev-card[data-evid] .ev-sub{position:relative;color:#e3ebe7;text-shadow:0 1px 4px #000}
+.ev-card[data-evid] .ev-hd[data-lb-elite-photo]{background:#11191d!important}
+.ev-card[data-evid] .ev-hd[data-lb-elite-photo] .lb-elite-photo{opacity:.45}
+.ev-card[data-evid] .ev-hd>span,.ev-card[data-evid] .ev-hd>div{position:relative}
+.stats .stat{border-radius:8px;border-top:1px solid var(--brd);border-left:3px solid var(--acc)}
+.stats .stat-v{font-weight:900;letter-spacing:-.04em}
+.lb-lab .hero[data-lb-elite-photo] .lb-elite-photo-full{z-index:-1}
+.lb-lab .lb-event-banner[data-lb-elite-photo] .lb-elite-photo-full{z-index:-1;opacity:.65}
+.lb-lab .catalog button{color:#f4f6f3}
+.lb-lab .catalog button[aria-pressed=true]{color:#b6f600}
+.lb-lab .catalog.lb-elite-expanded{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));overflow:visible}
+.lb-lab .catalog.lb-elite-expanded button{width:100%;max-width:none}
+.lb-elite-link{background:transparent;border:1px solid var(--brd,#314044);padding:8px 10px;border-radius:7px;font-size:12px;color:var(--acc,#b6f600)}
