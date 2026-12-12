@@ -23,7 +23,7 @@ function connect(base,key,send=fetch){
  return Object.freeze({
  async verify(){verified=false;verified=await rpc("lb_stage_check",{ref:u.hostname.split(".")[0]},false)===true;if(!verified)throw Error("Proyecto staging no autorizado");return true},
  async login(email,password){if(!verified)throw Error("Staging no verificado");clear();try{accept(await request("/auth/v1/token?grant_type=password","POST",{email,password}));return await rpc("lb_sync_role",{})||"player"}catch(e){clear();throw e}},
- async logout(){try{if(token)await request('/auth/v1/logout?scope=local','POST',undefined,true)}finally{clear()}}, signedIn(){return !!token},
+ async logout(){try{if(token)await request('/auth/v1/logout?scope=local','POST',undefined,true)}finally{clear()}}, signedIn(){return !!token}, role(){return rpc("lb_sync_role",{})},
  list(admin=false){if(!verified)throw Error("Staging no verificado");return request("/rest/v1/lb_sync_events?select="+fields+"&order=close_at.asc"+(admin?"":"&status=in.(published,closed)&hidden=eq.false"),"GET",undefined,admin)},
  async create(d){const r=await request("/rest/v1/lb_sync_events?select="+fields,"POST",d,true,true);if(r?.length!==1)throw Error("No se creó borrador");return r[0]},
  change(e,p){return rpc("lb_stage_change",{eid:id(e.id),expected:version(e.version),patch:p})},
@@ -31,7 +31,7 @@ function connect(base,key,send=fetch){
  submit(eid,rid,p,t){return rpc("lb_connected_submit",{eid:id(eid),rid:id(rid),p,t})},
  mine(){return rpc("lb_connected_mine",{})},
  results(e,p,t){return rpc("lb_connected_set_results",{eid:id(e.id),expected:version(e.version),p,t})},
- ranking(eid){return rpc("lb_connected_ranking",{eid:id(eid)},false)}
+ ranking(eid){if(!verified)throw Error("Staging no verificado");return rpc("lb_connected_ranking",{eid:id(eid)},false)}
  });
 }
 g.LBConnected=Object.freeze({connect});
