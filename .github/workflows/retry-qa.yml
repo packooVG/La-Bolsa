@@ -2,7 +2,7 @@ name: Retry Ledger QA
 on:
   push:
     branches: [dev/lb-connected-hardening]
-    paths: ['connected/retry.js','qa/retry.test.cjs','.github/workflows/retry-qa.yml']
+    paths: ['connected/retry.js','qa/retry.test.cjs','qa/retry-browser.spec.cjs','connected/index.html','.github/workflows/retry-qa.yml']
 permissions:
   contents: read
 jobs:
@@ -14,3 +14,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test qa/retry.test.cjs
+      - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test qa/retry-browser.spec.cjs --workers=1 --reporter=line
