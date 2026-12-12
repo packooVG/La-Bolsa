@@ -26,5 +26,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Hero photograph has a vector fallback; keep the title clear. */
-.hero .lb-visual-banner{object-position:68% center}
-.lb-lab .hero>.lb-visual-banner{object-position:68% center}
+.hero .lb-visual-banner{object-position:68% top}
+.lb-lab .hero>.lb-visual-banner{object-position:68% top}
