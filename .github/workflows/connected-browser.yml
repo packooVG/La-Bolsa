@@ -1,0 +1,19 @@
+name: Connected Browser QA
+on:
+  push:
+    branches: [dev/lb-connected-hardening]
+    paths: ['connected/**','qa/**','.github/workflows/connected-browser.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test qa/connected-browser.spec.cjs --workers=1 --reporter=line
