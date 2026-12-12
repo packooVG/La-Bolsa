@@ -32,16 +32,18 @@ async def main():
             count=await c.fetchval("select count(*) from public.lb_connected_entries where event_id=$1",eid)
             distinct=await c.fetchval("select count(distinct owner_id) from public.lb_connected_entries where event_id=$1",eid)
             # Retry exactly the successful requests, with identical payload.
+            retry_start=time.perf_counter()
             retry=await asyncio.gather(*(request(u,r) for u,r,x in zip(users,ids,results) if x[0]=='ok'))
+            retry_elapsed=time.perf_counter()-retry_start
             matches=sum(x[0]=='ok' and x[2]==y[2] for x,y in zip(retry,ok))
             after=await c.fetchval("select count(*) from public.lb_connected_entries where event_id=$1",eid)
-            row=dict(phase=os.environ['BENCH_PHASE'],rep=rep,level=level,pool_max=40,accepted=len(ok),expected_limit=len(limits),unexpected_errors=len(errors),rows=count,duplicates=count-distinct,retry_matches=matches,elapsed_s=round(elapsed,3),requests_per_s=round(level/elapsed,2),accepted_per_s=round(len(ok)/elapsed,2),p50_ms=pct([x[1] for x in ok],.50),p95_ms=pct([x[1] for x in ok],.95),p99_ms=pct([x[1] for x in ok],.99),all_p95_ms=pct([x[1] for x in results],.95))
+            row=dict(retry_per_s=round(len(retry)/retry_elapsed,2),retry_p95_ms=pct([x[1] for x in retry],.95),phase=os.environ['BENCH_PHASE'],rep=rep,level=level,pool_max=40,accepted=len(ok),expected_limit=len(limits),unexpected_errors=len(errors),rows=count,duplicates=count-distinct,retry_matches=matches,elapsed_s=round(elapsed,3),requests_per_s=round(level/elapsed,2),accepted_per_s=round(len(ok)/elapsed,2),p50_ms=pct([x[1] for x in ok],.50),p95_ms=pct([x[1] for x in ok],.95),p99_ms=pct([x[1] for x in ok],.99),all_p95_ms=pct([x[1] for x in results],.95))
             print('STRESS_METRIC '+json.dumps(row),flush=True)
             assert not errors,errors[:3]
             assert count==distinct==after==len(ok)==min(level,500)
             assert len(limits)==max(0,level-500)
             assert matches==len(ok)
-            if os.environ['BENCH_PHASE']=='optimized':
+            if os.environ['BENCH_PHASE'] in ('optimized','shared'):
                 assert await c.fetchval('select entries from lb_private.event_capacity where event_id=$1',eid)==count
     await pool.close()
     print('STRESS_ASSERTIONS_PASSED',flush=True)
