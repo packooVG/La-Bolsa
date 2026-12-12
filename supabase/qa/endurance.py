@@ -40,12 +40,6 @@ async def main():
  expected=collections.Counter(i[0] for i in seeds)
  scheduler=AdaptiveTraffic(pool_size,window=1024,per_event=2) if mode=='adaptive' else None
  running=True; samples=[]
- async def monitor():
-  while running:
-   a=await admin.fetchrow("""select count(*) filter(where state='active') active,count(*) filter(where wait_event_type='Lock') waiting from pg_stat_activity where datname=current_database() and pid<>pg_backend_pid()""")
-   if scheduler: scheduler.feedback(a['active'],a['waiting'])
-   samples.append((a['active'],a['waiting'],host_used()))
-   await asyncio.sleep(.25)
  # Monitoring needs its own connection because setup/validation uses admin.
  monitor_db=await asyncpg.connect(host='localhost',user='postgres',password=os.environ['PGPASSWORD'],database='lb_test')
  async def monitor_safe():
@@ -58,7 +52,7 @@ async def main():
  async def batch(rate,replay_only=False):
   # One-second offered batch; no overlapping batches or hidden catch-up.
   nn=0 if replay_only else rate//5
-  new=[(events[0] if i%10<8 else events[(i//10)%20],uuid.uuid4(),uuid.uuid4(),False) for i in range(nn)]
+  new=[(events[(totals['writes']//8000)%20] if i%10<8 else events[(i//10)%20],uuid.uuid4(),uuid.uuid4(),False) for i in range(nn)]
   if new: await admin.executemany('insert into auth.users(id) values($1)',[(u,) for e,u,r,x in new])
   items=new+[rng.choice(seeds) for _ in range(rate-nn)]
   rng.shuffle(items); start=time.perf_counter()
